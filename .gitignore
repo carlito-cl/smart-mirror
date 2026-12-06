@@ -21,5 +21,7 @@ blaze_qairt/models/*.bin
 # Hailo model weights
 *.hef
 
+# UI sketch screenshots / build artifacts
+ui/sketches/_src/shots/
 # session logs
 logs/

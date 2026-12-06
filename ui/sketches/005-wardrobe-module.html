@@ -1,0 +1,520 @@
+<!doctype html><html><head><meta charset="utf-8"><title>005-wardrobe-module</title><style>@font-face{font-family:'Jost';font-style:normal;font-weight:100 400;font-display:swap;src:url(fonts/jost-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 400;font-display:swap;src:url(fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 400;font-display:swap;src:url(fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+*{box-sizing:border-box;margin:0;padding:0}
+.stagebox{--ink:#f4f1ea;--dim:rgba(244,241,234,.58);--faint:rgba(244,241,234,.30);--hair:rgba(244,241,234,.17);--acc:#ffb454;
+  position:relative;flex:none;overflow:hidden;border-radius:12px;background:#000;
+  box-shadow:0 0 0 1px #3a3a3a,0 0 0 8px #131313,0 0 0 9px #2c2c2c}
+.stagebox::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:100;
+  background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 38%,transparent 39%,transparent 100%)}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:#000;color:var(--ink);
+  font-family:'Jost','Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:300;cursor:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage *{cursor:none}
+
+/* ---- hand cursor ---- */
+.hc{position:absolute;left:0;top:0;width:0;height:0;z-index:99;pointer-events:none;opacity:0;transition:opacity .2s}
+.hc svg{position:absolute;left:-60px;top:-60px;width:120px;height:120px;overflow:visible;transition:transform .18s}
+.hc .bg{fill:rgba(0,0,0,.4);stroke:var(--ink);stroke-opacity:.75;stroke-width:3}
+.hc .pg{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round}
+.hc .dot{fill:var(--ink);transition:fill .15s}
+.hc.on svg{transform:scale(1.3)}
+.hc.on .dot{fill:var(--acc)}
+.hc.fire svg{transform:scale(.8)}
+
+/* ---- notes column (outside the mirror) ---- */
+.wrap{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;padding:12px 10px 16px}
+.notes{flex:1 1 280px;min-width:260px;max-width:470px;color:var(--foreground);font-size:14px;line-height:1.5}
+.notes h2{font-size:20px;font-weight:600;margin-bottom:2px}
+.notes .stance{color:var(--muted-foreground);margin-bottom:6px}
+.notes h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);margin:16px 0 6px;font-weight:600}
+.notes ul{padding-left:18px}.notes li{margin:3px 0}
+.notes .try{border:1px solid var(--border);border-radius:8px;padding:8px 11px;margin-top:12px;background:var(--card)}
+.sw{display:inline-block;width:24px;height:24px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--border);cursor:pointer;margin-right:7px;vertical-align:middle}
+.sw.on{border-color:var(--background,#000);outline:2px solid var(--foreground)}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);padding:5px 11px;border-radius:7px;font:inherit;font-size:13px;cursor:pointer;margin-right:6px}
+.btn.on{background:var(--foreground);color:var(--background)}
+
+/* ---- shared widget typography (stage px = 1080-wide design space) ---- */
+.stage .num{font-weight:200;line-height:.85;letter-spacing:-.03em;font-size:150px}
+.stage .num small{font-size:.26em;font-weight:300;color:var(--dim);letter-spacing:0;margin-left:.2em}
+.stage .sub{font-size:30px;color:var(--dim);margin-top:14px;line-height:1.3}
+.stage .lab{font-size:25px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:16px}
+.stage .ic{flex:none}
+.stage .acc{color:var(--acc)}
+
+.stage .mbars{display:flex;align-items:flex-end;gap:12px;height:70px}
+.stage .mbars i{flex:1;background:var(--faint);border-radius:4px}
+.stage .mbars i.now{background:var(--acc)}
+.stage .mlab{display:flex;justify-content:space-between;font-size:22px;color:var(--dim);margin-top:8px}
+.stage .trow{display:flex;gap:18px;font-size:32px;padding:8px 0;white-space:nowrap}
+.stage .trow .t{color:var(--dim);width:96px;font-variant-numeric:tabular-nums;flex:none}
+.stage .trow.next{color:var(--acc)}.stage .trow.next .t{color:var(--acc)}
+.stage .rrow{display:flex;gap:20px;justify-content:space-between}
+.stage .rcap{text-align:center;font-size:22px;color:var(--dim);margin-top:8px}
+.stage .rg{position:relative;flex:none}
+.stage .rg svg{display:block}
+.stage .rgt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:300;line-height:1}
+.stage .rgt small{font-size:.5em;color:var(--dim);margin-top:4px}
+.stage .pbar{height:6px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:22px}
+.stage .pbar i{display:block;height:100%;background:var(--acc)}
+.stage .ttl2{font-size:44px;font-weight:300;line-height:1.1}
+
+/* ---- detail layouts ---- */
+.stage .d{height:100%;display:flex;flex-direction:column;gap:34px}
+.stage .d-t{font-size:56px;font-weight:200;line-height:1.05}
+.stage .d-hero{display:flex;align-items:flex-end;gap:40px}
+.stage .num.xl{font-size:300px}
+.stage .chart svg{width:100%;height:300px;display:block}
+.stage .chart path.l{fill:none;stroke:var(--acc);stroke-width:3;vector-effect:non-scaling-stroke}
+.stage .chart path.a{fill:color-mix(in srgb,var(--acc) 10%,transparent);stroke:none}
+.stage .chart line{stroke:var(--hair);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.stage .hrs{display:flex;justify-content:space-between;font-size:28px;color:var(--dim);margin-top:12px}
+.stage .hrs span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stage .hrs b{font-weight:300;color:var(--ink);font-size:34px}
+.stage .days{display:flex;gap:20px}
+.stage .days div{flex:1;border:1.5px solid var(--hair);border-radius:22px;padding:22px;font-size:28px;color:var(--dim)}
+.stage .days b{display:block;font-weight:200;font-size:64px;color:var(--ink);margin-top:6px}
+.stage .advice{font-size:40px;font-weight:200;color:var(--acc);border-top:1.5px solid var(--hair);padding-top:30px}
+.stage .tl{display:flex;flex-direction:column;border-left:1.5px solid var(--hair);margin-left:14px}
+.stage .tr{position:relative;display:flex;gap:26px;align-items:baseline;padding:54px 0 54px 44px;font-size:46px}
+.stage .tr::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;border-radius:50%;background:#000;border:1.5px solid var(--dim);transform:translateY(-50%)}
+.stage .tr .t{color:var(--dim);font-variant-numeric:tabular-nums;width:130px;flex:none}
+.stage .tr .m{margin-left:auto;font-size:28px;color:var(--dim)}
+.stage .tr.next{color:var(--acc)}.stage .tr.next::before{background:var(--acc);border-color:var(--acc)}.stage .tr.next .t{color:var(--acc)}
+.stage .split{display:flex;flex-direction:column;gap:44px;align-items:center}
+.stage .split.row{flex-direction:row}
+.stage .tgs{display:flex;flex-direction:column;gap:24px;width:100%}
+.stage .tg{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--hair);border-radius:30px;padding:36px 40px;font-size:44px;transition:border-color .2s,background .2s;width:100%}
+.stage .tg small{display:block;font-size:26px;color:var(--dim);margin-top:4px}
+.stage .tg .sw2{width:140px;height:76px;border-radius:38px;border:2px solid var(--faint);position:relative;flex:none;transition:all .25s}
+.stage .tg .sw2::after{content:"";position:absolute;left:8px;top:8px;width:56px;height:56px;border-radius:50%;background:var(--faint);transition:all .25s}
+.stage .tg.on .sw2{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.stage .tg.on .sw2::after{left:68px;background:var(--acc)}
+.stage .tg.dw{border-color:var(--acc)}
+.stage .ctl{display:flex;gap:30px;align-items:center;justify-content:center;width:100%}
+.stage .cb{width:170px;height:170px;border-radius:50%;border:1.5px solid var(--faint);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.stage .cb.big{width:210px;height:210px;border-color:var(--ink)}
+.stage .cb.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.stage .cb svg{fill:var(--ink)}
+.stage .play .pa{display:none}.stage .play.paused .pl{display:none}.stage .play.paused .pa{display:block}
+.stage .more{display:flex;flex-direction:column;gap:34px}
+
+/* compact variant: used by sheets/cards that only get ~420px of height */
+.stage .compact .more,.stage .compact .d-t.hide-c{display:none}
+.stage .compact .d{gap:18px}
+.stage .compact .num.xl{font-size:112px}
+.stage .compact .d-hero{gap:30px}
+.stage .compact .d-hero .sub{font-size:26px;margin-top:6px}
+.stage .compact .d-t{font-size:40px}
+.stage .compact .chart svg{height:84px}
+.stage .compact .hrs{font-size:22px;margin-top:4px}.stage .compact .hrs b{font-size:28px}
+.stage .compact .tr{padding:9px 0 9px 36px;font-size:34px}
+.stage .compact .split{flex-direction:row;align-items:center;gap:36px}
+.stage .compact .tgs{flex-direction:row;gap:16px}
+.stage .compact .tg{flex-direction:column;align-items:flex-start;gap:18px;padding:24px;font-size:34px}
+.stage .compact .tg .sw2{width:110px;height:60px}.stage .compact .tg .sw2::after{width:44px;height:44px;left:7px;top:7px}.stage .compact .tg.on .sw2::after{left:53px}
+.stage .compact .cb{width:130px;height:130px}.stage .compact .cb.big{width:160px;height:160px}
+.stage .compact .ctl{gap:22px}
+
+.v4 .hd{position:absolute;left:56px;right:56px;top:40px;height:196px;border-bottom:1.5px solid var(--hair)}
+.v4 .hd .top{display:flex;justify-content:space-between;font-size:25px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.v4 .hd .top .eb{color:var(--acc)}
+.v4 .hd .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+.v4 .hd b{font-weight:200;font-size:100px;line-height:1;letter-spacing:-.01em}
+.v4 .hd .clk{font-size:110px;font-weight:100;line-height:1;letter-spacing:-.03em;color:var(--dim)}
+.v4 .w{position:absolute;left:56px;width:968px;border:1.5px solid var(--hair);border-radius:30px;padding:28px 32px;transition:border-color .2s,background .2s}
+.v4 .w .lab{margin-bottom:0}
+.v4 .show-w .w{outline:2px dashed color-mix(in srgb,var(--acc) 70%,transparent);outline-offset:7px}
+.v4 .w::before{content:attr(data-wn);position:absolute;right:26px;top:-17px;background:#000;padding:0 12px;font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);opacity:0;transition:opacity .2s}
+.v4 .show-w .w::before{opacity:1}
+/* widget 1: forecast */
+.v4 .w1{top:268px;height:196px;display:flex;align-items:center;gap:36px}
+.v4 .w1 .num{font-size:118px}
+.v4 .w1 .sub{font-size:27px;margin-top:8px}
+.v4 .w1 .chips{display:flex;flex-direction:column;gap:12px;font-size:27px;color:var(--dim)}
+.v4 .w1 .chips span b{color:var(--ink);font-weight:300}
+.v4 .w1 .hr{margin-left:auto;width:270px}
+.v4 .w1 .mbars{height:78px}
+/* widget 2: outfit */
+.v4 .w2{top:488px;height:896px;display:flex;flex-direction:column;gap:18px}
+.v4 .w2h{display:flex;justify-content:space-between;align-items:center}
+.v4 .match{font-size:34px;color:var(--acc)}.v4 .match small{font-size:.65em;color:var(--dim);margin-left:8px;letter-spacing:.1em;text-transform:uppercase}
+.v4 .pal{display:flex;align-items:center;gap:12px;font-size:27px;color:var(--dim)}
+.v4 .pal i{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--faint);display:block}
+.v4 .pal span.sp{flex:1}
+.v4 .pal .wp{border:1.5px solid var(--faint);border-radius:30px;padding:6px 18px;font-size:24px;color:var(--ink)}
+.v4 .pal .wp.warn{border-color:var(--acc);color:var(--acc)}
+.v4 .tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;flex:1;min-height:0;position:relative}
+.v4 .gt{border:1.5px solid var(--hair);border-radius:26px;padding:20px 22px;display:flex;align-items:center;gap:22px;transition:border-color .2s,background .2s;overflow:hidden}
+.v4 .gt.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.v4 .gt svg.sil{flex:none;width:150px;height:150px;overflow:visible}
+.v4 .gt .tx{min-width:0}
+.v4 .gt .sl{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.v4 .gt .nm{font-size:37px;line-height:1.1;margin:6px 0 10px}
+.v4 .chip{display:inline-block;border:1.5px solid var(--faint);border-radius:30px;padding:3px 16px;font-size:23px;color:var(--dim);margin-right:8px;margin-bottom:6px}
+.v4 .chip.ok{border-color:color-mix(in srgb,var(--acc) 60%,transparent);color:var(--acc)}
+.v4 .chip.bad{border-color:#e07a6b;color:#e07a6b}
+.v4 .btns{display:flex;gap:16px}
+.v4 .bt{flex:1;height:104px;border:1.5px solid var(--faint);border-radius:52px;display:flex;align-items:center;justify-content:center;font-size:33px;letter-spacing:.03em;transition:all .2s;text-align:center;line-height:1.1;padding:0 14px}
+.v4 .bt.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.v4 .bt.pri{border-color:var(--acc);color:var(--acc)}
+.v4 .bt.done{border-color:var(--hair);color:var(--dim);pointer-events:none}
+.v4 .banner{height:104px;border:1.5px solid var(--hair);border-radius:52px;display:flex;align-items:center;justify-content:center;font-size:31px;color:var(--acc);gap:14px}
+/* widgets 3 & 4 */
+.v4 .w3,.v4 .w4{top:1408px;height:300px;width:472px;display:flex;flex-direction:column}
+.v4 .w4{left:552px}
+.v4 .w3.dw,.v4 .w4.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.v4 .big2{font-size:70px;font-weight:200;line-height:1;margin-top:12px}.v4 .big2 small{font-size:.36em;color:var(--dim);margin-left:10px}
+.v4 .sbar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:3px;margin:16px 0 10px}
+.v4 .sbar i{display:block;height:100%}
+.v4 .leg{font-size:24px;color:var(--dim);display:flex;gap:16px;flex-wrap:wrap}
+.v4 .leg b{font-weight:300;color:var(--ink)}
+.v4 .hnt{margin-top:auto;font-size:23px;color:var(--faint);letter-spacing:.05em}
+.v4 .vf{position:relative;flex:1;margin:14px 70px 12px 0}
+.v4 .vf i{position:absolute;width:30px;height:30px;border:0 solid var(--dim)}
+.v4 .vf i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px;border-radius:8px 0 0 0}
+.v4 .vf i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
+.v4 .vf i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
+.v4 .vf i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0;border-radius:0 0 8px 0}
+.v4 .vf span{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:0 118px 0 26px;font-size:27px;color:var(--dim);text-align:left;line-height:1.25}
+.v4 .shut{position:absolute;right:30px;bottom:30px;width:84px;height:84px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.v4 .shut::after{content:"";width:56px;height:56px;border-radius:50%;background:var(--ink)}
+.v4 .w4.ready .shut,.v4 .w4.ready .vf span b{border-color:var(--acc);color:var(--acc)}.v4 .w4.ready .shut::after{background:var(--acc)}
+.v4 .w4 .vf span b{font-weight:300}
+/* overlay */
+.v4 .ov{position:absolute;left:56px;right:56px;top:268px;bottom:212px;background:#000;border:1.5px solid var(--hair);border-radius:30px;padding:30px 36px;opacity:0;pointer-events:none;transform:translateY(30px);transition:opacity .3s,transform .3s;z-index:20;display:flex;flex-direction:column}
+.v4 .ov.open{opacity:1;pointer-events:auto;transform:none}
+.v4 .grp{font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:20px 0 6px;display:flex;justify-content:space-between}
+.v4 .rw{display:flex;align-items:center;gap:22px;border:1.5px solid transparent;border-radius:20px;padding:0 14px;height:70px;font-size:34px;transition:border-color .2s,background .2s}
+.v4 .rw svg{width:56px;height:56px;flex:none;overflow:visible}
+.v4 .rw .chip{margin:0 0 0 auto}
+.v4 .rw.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.v4 .ovb{margin-top:auto;display:flex;gap:16px;padding-top:22px}
+.v4 .ovh{font-size:44px;font-weight:200}
+.v4 .ovs{font-size:28px;color:var(--dim);margin-top:6px}
+.v4 .sc{display:flex;align-items:center;gap:20px;font-size:32px;margin:12px 0}
+.v4 .sc .k{width:210px;color:var(--dim)}
+.v4 .sc .b{flex:1;height:14px;background:var(--hair);border-radius:7px;overflow:hidden}
+.v4 .sc .b i{display:block;height:100%;background:var(--acc)}
+.v4 .sc .v{width:74px;text-align:right}
+.v4 .why{font-size:30px;line-height:1.4;color:var(--dim);margin:6px 0}
+.v4 .why b{color:var(--ink);font-weight:300}
+.v4 .tip{margin-top:20px;border:1.5px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:22px;padding:18px 24px;font-size:30px;color:var(--acc);line-height:1.3}
+.v4 .cnt{font-size:260px;font-weight:100;line-height:1}
+.v4 .det{display:flex;align-items:center;gap:22px;height:104px;font-size:34px}
+.v4 .det svg{width:64px;height:64px;flex:none}
+.v4 .det .cf{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:27px;color:var(--dim)}
+.v4 .det .cf i{display:block;width:150px;height:10px;background:var(--hair);border-radius:5px;overflow:hidden}
+.v4 .det .cf i b{display:block;height:100%;background:var(--acc)}
+.v4 .det.low .cf i b{background:#e07a6b}
+.v4 .ask{margin:6px 0 4px;border:1.5px solid #e07a6b;border-radius:22px;padding:18px 20px}
+.v4 .ask p{font-size:29px;color:#e07a6b;margin-bottom:14px}
+.v4 .ask .btns .bt{height:92px;font-size:30px}
+.v4 .bt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.v4 .bt.off{opacity:.35;pointer-events:none}
+.v4 .back{position:absolute;left:56px;right:56px;bottom:36px;height:100px;border:1.5px solid var(--faint);border-radius:55px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:40px;letter-spacing:.04em;transition:border-color .2s,background .2s}
+.v4 .back.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.v4 .toast{position:absolute;left:56px;right:56px;top:1720px;height:50px;display:flex;align-items:center;justify-content:center;background:#000;border:1.5px solid var(--acc);color:var(--acc);border-radius:25px;padding:0 24px;font-size:26px;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
+.v4 .toast.on{opacity:1}
+</style></head><body><div class="wrap">
+ <div class="stagebox"><div class="stage v4 show-w" id="st">
+  <div class="hd">
+   <div class="top"><span class="dte">Thursday 3 December</span><span class="eb">Overview › Weather module · 4 widgets</span></div>
+   <div class="row"><b>Weather</b><span class="clk">07:42</span></div>
+  </div>
+  <div class="w w1" data-wn="widget 1 · forecast">
+   <div><div class="num">4°</div><div class="sub">Light rain · H 7° L 2°</div></div>
+   <div class="chips"><span>Feels like <b>1°</b></span><span>Rain <b>70%</b> until 12:00</span><span>Wind <b>18</b> km/h</span></div>
+   <div class="hr"><div class="mbars"><i class="now" style="height:30px"></i><i style="height:40px"></i><i style="height:50px"></i><i style="height:62px"></i><i style="height:62px"></i><i style="height:50px"></i></div><div class="mlab"><span>now</span><span>+5 h</span></div></div>
+  </div>
+  <div class="w w2" data-wn="widget 2 · outfit suggestion" id="w2"></div>
+  <div class="w w3" data-wn="widget 3 · wardrobe" id="w3" data-dwell></div>
+  <div class="w w4" data-wn="widget 4 · outfit check" id="w4" data-dwell></div>
+  <div class="ov" id="ov"></div>
+  <div class="back" id="back" data-dwell><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to overview</div>
+  <div class="toast" id="toast"></div>
+ </div></div>
+ <div class="notes">
+  <h2>D · Weather module with an outfit widget</h2>
+  <div class="stance">One module, four widgets. The module is the page; widgets are the parts.</div>
+  <h3>Try it</h3>
+  <ul>
+   <li><b>Hold on a garment</b> to swap it for another <i>clean</i> one. The score updates live.</li>
+   <li><b>Another outfit</b> steps through the ranked list. <b>Why?</b> shows the maths.</li>
+   <li><b>Hold on Wardrobe</b> to see clean / worn / dirty. Hold an item to flag a spill, then <i>Mark basket as washed</i> and watch the options grow.</li>
+   <li><b>Wear this</b>, then <b>Outfit check</b>. The shoes come back at 61% confidence and ask you to confirm. Logging bumps wear counts.</li>
+  </ul>
+  <h3>Controls</h3>
+  <button class="btn on" id="tw">Widget outlines</button><button class="btn" id="rs">Reset demo</button>
+  <h3>Accent colour</h3>
+  <span class="sw" data-c="#ffb454"></span><span class="sw" data-c="#8fd3ff"></span><span class="sw" data-c="#7ef0c5"></span>
+ </div>
+</div>
+<script>(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const box=$('.stagebox'),stage=$('.stage');
+let S=1;
+function fit(){
+  const w=document.documentElement.clientWidth||innerWidth;
+  const dw=w>=880?460:Math.min(w-30,460);
+  S=dw/1080;box.style.width=dw+'px';box.style.height=(dw*16/9)+'px';stage.style.transform='scale('+S+')';
+}
+fit();addEventListener('resize',fit);
+const MX=window.MX={$,$$,box,stage};
+
+/* ---------- icons ---------- */
+const ICON={
+ weather:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+ today:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ commute:'<path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M7 18h7"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/>',
+ home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',
+ health:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+ music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'
+};
+MX.icon=(id,size=44,sw=1.2)=>`<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>`;
+MX.W=[{id:'weather',name:'Weather'},{id:'today',name:'Today'},{id:'commute',name:'Commute'},{id:'home',name:'Home'},{id:'health',name:'Health'},{id:'music',name:'Music'}];
+MX.name=id=>MX.W.find(w=>w.id===id).name;
+
+MX.ring=(pct,size,w,label,sub)=>{
+  const r=(size-w)/2,c=2*Math.PI*r,h=size/2;
+  return `<div class="rg" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="rgba(244,241,234,.17)" stroke-width="${w}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--acc)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c*pct} ${c}" transform="rotate(-90 ${h} ${h})"/></svg><div class="rgt">${label}${sub?`<small>${sub}</small>`:''}</div></div>`;
+};
+
+/* ---------- glanceable tile bodies (for the 2x3 grid) ---------- */
+const T={
+ weather:()=>`<div><div class="num">4°</div><div class="sub">Light rain · H 7° L 2°</div></div><div><div class="mbars">${[4,5,6,7,7,6].map((t,i)=>`<i class="${i?'':'now'}" style="height:${(t-1)*10}px"></i>`).join('')}</div><div class="mlab"><span>now</span><span>+5 h</span></div></div>`,
+ today:()=>`<div><div class="trow next"><span class="t">09:30</span>Lecture</div><div class="trow"><span class="t">12:30</span>Lunch</div><div class="trow"><span class="t">14:00</span>Thesis mtg</div></div><div class="sub" style="margin:0">4 things today</div>`,
+ commute:()=>`<div><div class="num">12<small>min</small></div><div class="sub">until you should leave</div></div><div class="sub acc" style="margin:0">Bus 5 · 08:42 → 09:05</div>`,
+ home:()=>`<div><div class="num">3<small>lights on</small></div><div class="sub">19.5° · front door locked</div></div><div class="sub" style="margin:0">Tap to control</div>`,
+ health:()=>`<div class="rrow">${[[.9,'7h','Sleep'],[.4,'3k','Steps'],[.33,'2/6','Water']].map(r=>`<div>${MX.ring(r[0],136,10,r[1])}<div class="rcap">${r[2]}</div></div>`).join('')}</div><div class="sub" style="margin:0">Resting HR 58</div>`,
+ music:()=>`<div><div class="ttl2">Weightless</div><div class="sub">Marconi Union</div></div><div><div class="pbar"><i style="width:21%"></i></div><div class="mlab"><span>1:42</span><span>8:09</span></div></div>`
+};
+MX.tileHTML=id=>`<div class="lab">${MX.icon(id,40)}${MX.name(id)}</div><div class="tb" style="display:flex;flex-direction:column;gap:18px;flex:1;justify-content:space-between;margin-top:18px">${T[id]()}</div>`;
+
+/* ---------- full widget views (used in detail pages, sheets and cards) ---------- */
+const temps=[4,5,6,7,7,6,5,4],hrsL=['08','10','12','14','16','18','20','22'];
+function chart(){
+  const pts=temps.map((t,i)=>[i/(temps.length-1)*960,260-(t-3)*45]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(0)+','+p[1].toFixed(0)).join(' ');
+  return `<div class="chart"><svg viewBox="0 0 960 300" preserveAspectRatio="none"><line x1="0" y1="285" x2="960" y2="285"/><path class="a" d="${d} L960,285 L0,285Z"/><path class="l" d="${d}"/></svg><div class="hrs">${temps.map((t,i)=>`<span>${hrsL[i]}<b>${t}°</b></span>`).join('')}</div></div>`;
+}
+const D={
+ weather:()=>`<div class="d"><div class="d-hero"><div class="num xl">4°</div><div><div class="d-t">Light rain</div><div class="sub">Feels like 1° · Wind 18 km/h<br>Rain chance 70%</div></div></div>${chart()}<div class="more"><div class="days"><div>Fri<b>6°</b></div><div>Sat<b>3°</b></div><div>Sun<b>8°</b></div></div><div class="advice">Take a jacket and an umbrella.</div></div></div>`,
+ today:()=>`<div class="d"><div class="tl">${[['09:30','Lecture · Computer Security','1 h 45'],['12:30','Lunch with Sam','1 h'],['14:00','Thesis meeting','45 m'],['18:00','Shift at the café','5 h']].map((r,i)=>`<div class="tr ${i?'':'next'}"><span class="t">${r[0]}</span><span>${r[1]}</span><span class="m">${r[2]}</span></div>`).join('')}</div></div>`,
+ commute:()=>`<div class="d"><div class="split">${MX.ring(.4,460,18,'<span style="font-size:190px;font-weight:200">12</span>','min')}<div><div class="d-t">Leave by 08:42</div><div class="sub">Walk 6 min → Bus 5 → walk 4 min<br>Arrive 09:05 · on time</div></div></div><div class="more"><div class="days"><div>Next<b>08:42</b></div><div>After<b>08:57</b></div><div>Then<b>09:12</b></div></div></div></div>`,
+ home:()=>`<div class="d"><div class="tgs">${[['Living-room lights','3 lights',1],['Heating','19.5° · target 20°',1],['Front door','Locked',1]].map(r=>`<div class="tg ${r[2]?'on':''}" data-dwell><div>${r[0]}<small>${r[1]}</small></div><div class="sw2"></div></div>`).join('')}</div></div>`,
+ health:()=>`<div class="d"><div class="split row" style="justify-content:space-between;width:100%">${[[.9,'7h12','Sleep'],[.4,'3,214','Steps'],[.33,'2/6','Water']].map(r=>`<div>${MX.ring(r[0],270,18,r[1])}<div class="rcap" style="font-size:30px;margin-top:14px">${r[2]}</div></div>`).join('')}</div><div class="more"><div class="advice">Water is behind — two glasses before lunch.</div></div></div>`,
+ music:()=>{const ic=p=>`<svg width="64" height="64" viewBox="0 0 24 24">${p}</svg>`;return `<div class="d"><div><div class="d-t">Weightless</div><div class="sub">Marconi Union · Ambient</div><div class="pbar"><i style="width:21%"></i></div><div class="mlab" style="font-size:26px"><span>1:42</span><span>8:09</span></div></div><div class="ctl"><div class="cb" data-dwell>${ic('<path d="M19 20 9 12l10-8zM5 4h2v16H5z"/>')}</div><div class="cb big play" data-dwell><span class="pl">${ic('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>')}</span><span class="pa">${ic('<path d="M7 4l13 8-13 8z"/>')}</span></div><div class="cb" data-dwell>${ic('<path d="m5 4 10 8-10 8zM17 4h2v16h-2z"/>')}</div></div></div>`;}
+};
+MX.detailHTML=(id,compact)=>`<div class="${compact?'compact':''}" style="height:100%">${D[id]()}</div>`;
+
+/* ---------- clock ---------- */
+/* mock data is frozen at a Thursday-morning scenario so the clock agrees with "leave in 12 min" */
+$$('.clk').forEach(e=>e.textContent='07:42');
+$$('.dte').forEach(e=>e.textContent='Thursday 3 December');
+$$('.greet').forEach(e=>e.textContent='Good morning, Charles');
+
+/* ---------- accent swatches ---------- */
+$$('.sw').forEach((s,i)=>{s.style.background=s.dataset.c;if(!i)s.classList.add('on');
+  s.onclick=()=>{box.style.setProperty('--acc',s.dataset.c);$$('.sw').forEach(x=>x.classList.toggle('on',x===s));};});
+
+/* ---------- toggles / play (event delegation) ---------- */
+stage.addEventListener('click',e=>{
+  const t=e.target.closest('.tg');if(t)t.classList.toggle('on');
+  const p=e.target.closest('.play');if(p)p.classList.toggle('paused');
+});
+
+/* ---------- dwell-click engine: the "hand" ---------- */
+const hc=document.createElement('div');hc.className='hc';
+hc.innerHTML='<svg viewBox="-60 -60 120 120"><circle class="bg" r="40"/><circle class="pg" r="40" transform="rotate(-90)"/><circle class="dot" r="7"/></svg>';
+stage.appendChild(hc);
+const pg=$('.pg',hc),C=2*Math.PI*40;pg.style.strokeDasharray=C;pg.style.strokeDashoffset=C;
+let px=0,py=0,cx=0,cy=0,inside=false,cur=null,t0=0,anchor={x:0,y:0},fired=null,hold=null; /* hold: after a fire, the hand must travel before anything re-arms (stops accidental double-taps on whatever appears under the cursor) */
+MX.pos=()=>({x:px,y:py});
+box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();px=(e.clientX-r.left)/S;py=(e.clientY-r.top)/S;cx=e.clientX;cy=e.clientY;inside=true;});
+box.addEventListener('pointerleave',()=>{inside=false;});
+stage.addEventListener('click',e=>{const t=e.target.closest('[data-dwell]');if(t)fired=t;},true);
+function loop(now){
+  hc.style.opacity=inside?1:0;
+  hc.style.transform=`translate(${px}px,${py}px)`;
+  let el=null;
+  if(inside){const u=document.elementFromPoint(cx,cy);el=u&&u.closest&&u.closest('[data-dwell]');if(el&&!stage.contains(el))el=null;}
+  if(el!==cur){cur&&cur.classList.remove('dw');cur=el;if(el)el.classList.add('dw');t0=now;anchor={x:px,y:py};if(fired!==el)fired=null;}
+  let p=0;
+  if(hold&&Math.hypot(px-hold.x,py-hold.y)>70)hold=null;
+  if(el&&fired!==el&&!hold){
+    if(el.hasAttribute('data-still')&&Math.hypot(px-anchor.x,py-anchor.y)>45){t0=now;anchor={x:px,y:py};}
+    const dur=+el.dataset.dwell||900;p=Math.min((now-t0)/dur,1);
+    if(p>=1){fired=el;hold={x:px,y:py};hc.classList.add('fire');setTimeout(()=>hc.classList.remove('fire'),260);el.click();p=0;}
+  }
+  if(hold||p===0)t0=hold?now:t0;
+  pg.style.strokeDashoffset=C*(1-p);
+  hc.classList.toggle('on',!!el&&fired!==el&&!hold);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+/* test hook: #do=sel1|sel2 clicks those elements in order (used for screenshots); #notrans freezes animations */
+if(location.hash){const h=decodeURIComponent(location.hash.slice(1));
+  if(h.includes('notrans')){const s=document.createElement('style');s.textContent='*{transition:none!important;animation:none!important}';document.head.appendChild(s);}
+  const m=h.match(/do=([^&]*)/);if(m)setTimeout(()=>m[1].split('|').forEach(q=>{const e=$(q);e&&e.click();}),150);}
+})();
+
+(function(){const $=MX.$,$$=MX.$$;
+const SL=['layer','top','bottom','shoes'],SLN={layer:'Layer',top:'Top',bottom:'Bottom',shoes:'Shoes'};
+const SIL={
+ layer:'<path d="M32 10 8 30l6 40 12-2 2-32v54h44V36l2 32 12 2 6-40L68 10C64 18 36 18 32 10Z"/><path d="M50 17v73" fill="none"/>',
+ top:'<path d="M30 12 10 26l10 14 8-6v54h44V34l8 6 10-14L70 12C66 20 34 20 30 12Z"/>',
+ bottom:'<path d="M28 8h44l4 84H56L50 40 44 92H24Z"/>',
+ shoes:'<path d="M6 60c0-12 16-14 24-8l10-8 10 12c14 2 32 4 44 14v8H6Z"/><path d="M6 78h88" fill="none"/>'
+};
+const sil=(slot,col)=>`<svg class="sil" viewBox="0 0 100 100" fill="${col}" stroke="rgba(244,241,234,.6)" stroke-width="2" stroke-linejoin="round">${SIL[slot]}</svg>`;
+const BASE=[
+ {id:'parka',slot:'layer',name:'Olive parka',col:'#6b7a4a',cn:'olive',w:4,wp:1,max:20,wears:2,tags:[]},
+ {id:'coat',slot:'layer',name:'Black wool coat',col:'#1c1c1c',cn:'black',w:4,wp:0,max:20,wears:3,tags:['smart']},
+ {id:'denim',slot:'layer',name:'Denim jacket',col:'#4a6a8f',cn:'denim',w:2,wp:0,max:15,wears:0,tags:[]},
+ {id:'white',slot:'top',name:'White tee',col:'#ece8df',cn:'white',w:1,wp:0,max:2,wears:0,tags:[]},
+ {id:'knit',slot:'top',name:'Navy knit',col:'#23324f',cn:'navy',w:3,wp:0,max:5,wears:1,tags:['smart']},
+ {id:'hood',slot:'top',name:'Grey hoodie',col:'#8a8d91',cn:'grey',w:3,wp:0,max:3,wears:1,y:1,tags:[]},
+ {id:'btee',slot:'top',name:'Black tee',col:'#1a1a1a',cn:'black',w:1,wp:0,max:2,wears:2,tags:[]},
+ {id:'jeans',slot:'bottom',name:'Dark jeans',col:'#2e3b55',cn:'indigo',w:2,wp:0,max:4,wears:2,y:1,tags:[]},
+ {id:'chino',slot:'bottom',name:'Black chinos',col:'#222222',cn:'black',w:2,wp:0,max:5,wears:5,tags:['smart']},
+ {id:'jog',slot:'bottom',name:'Grey joggers',col:'#6d6f73',cn:'grey',w:2,wp:0,max:3,wears:3,tags:[]},
+ {id:'snk',slot:'shoes',name:'White sneakers',col:'#e8e8e8',cn:'white',w:1,wp:0,max:40,wears:12,tags:[]},
+ {id:'boot',slot:'shoes',name:'Black boots',col:'#222222',cn:'black',w:3,wp:1,max:40,wears:4,tags:['smart']}
+];
+const NEED=9;
+let G,cur,rank,ri,planned,logged,snap;
+const dirty=g=>g.dirty||g.wears>=g.max;
+const stOf=g=>dirty(g)?'dirty':g.wears?'worn':'clean';
+const by=slot=>G.filter(g=>g.slot===slot);
+const avail=slot=>by(slot).filter(g=>!dirty(g));
+function hsl(h){const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+ let s=d?d/(1-Math.abs(2*l-1)):0,hh=0;if(d){hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh=(hh*60+360)%360;}return{h:hh,s,l};}
+const hd=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d;};
+function colour(items){
+ const ch=items.filter(i=>{const c=hsl(i.col);return c.s>=.22&&c.l>=.18&&c.l<=.85;}),cl=[];
+ ch.forEach(i=>{const h=hsl(i.col).h,f=cl.find(c=>hd(c.h,h)<45);if(!f)cl.push({h,n:i.cn});});
+ if(!cl.length)return[.85,'Neutral base · safe'];
+ if(cl.length===1)return[1,'Tonal · '+cl[0].n];
+ if(cl.length===2){const d=hd(cl[0].h,cl[1].h);return d>=120?[.92,cl[0].n+' + '+cl[1].n+' · complementary']:d<70?[.85,cl[0].n+' + '+cl[1].n+' · analogous']:[.6,cl[0].n+' + '+cl[1].n+' · a bit busy'];}
+ return[.4,'3+ colours · busy'];
+}
+function score(o){
+ const it=SL.map(s=>o[s]),warm=o.layer.w+o.top.w+o.bottom.w,r=warm/NEED;
+ const wm=r>=1?(r>1.5?.8:1):Math.max(.2,r),wpS=o.layer.wp?1:o.shoes.wp?.75:.35,W=.6*wm+.4*wpS;
+ const [C,cl]=colour(it);
+ const smart=it.filter(i=>i.tags.includes('smart')).length/4,K=Math.max(0,1-Math.abs(smart-.5)*1.2);
+ const avg=it.reduce((a,i)=>a+i.wears/i.max,0)/4,F=Math.max(0,1-.5*avg-.15*it.filter(i=>i.y).length);
+ const tot=Math.round(100*(.35*W+.25*C+.2*K+.2*F));
+ const low=it.filter(i=>i.max<=20).sort((a,b)=>(b.wears/b.max)-(a.wears/a.max))[0];
+ return{tot,W,C,K,F,warm,cl,wpTxt:o.layer.wp?o.layer.name:o.shoes.wp?o.shoes.name+' only':null,smart,low};
+}
+function combos(pool){const out=[];pool.layer.forEach(l=>pool.top.forEach(t=>pool.bottom.forEach(b=>pool.shoes.forEach(s=>{const o={layer:l,top:t,bottom:b,shoes:s};o.s=score(o);out.push(o);}))));return out.sort((a,b)=>b.s.tot-a.s.tot);}
+function recompute(keep){
+ const pool={};SL.forEach(s=>pool[s]=avail(s));
+ rank=combos(pool);ri=0;if(!keep||!cur||SL.some(s=>dirty(cur[s])))cur={...rank[0]};
+}
+function reset(){G=JSON.parse(JSON.stringify(BASE));planned=false;logged=false;recompute();render();}
+function flash(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(()=>e.classList.remove('on'),3200);}
+
+/* ---------------- widget 2: outfit ---------------- */
+function curS(){cur.s=score(cur);return cur.s;}
+function chipFor(g){const s=stOf(g);return s==='clean'?'<span class="chip ok">Clean</span>':s==='worn'?`<span class="chip">Worn ${g.wears}/${g.max}</span>`:'<span class="chip bad">In basket</span>';}
+function renderOutfit(){
+ const s=curS(),w2=$('#w2');
+ const wp=s.wpTxt?(cur.layer.wp?`Waterproof ✓ ${cur.layer.name}`:`Waterproof: ${s.wpTxt} · take umbrella`):'Not waterproof · take umbrella';
+ w2.innerHTML=`<div class="w2h"><span class="lab">${MX.icon('home',36)}Outfit for today</span><span class="match">${s.tot}<small>% match</small></span></div>
+ <div class="pal">${SL.map(k=>`<i style="background:${cur[k].col}"></i>`).join('')}<span>${s.cl}</span><span class="sp"></span><span class="wp ${cur.layer.wp?'':'warn'}">${wp}</span></div>
+ <div class="tiles" id="tiles">${SL.map(k=>`<div class="gt" data-dwell data-act="swap" data-slot="${k}">${sil(k,cur[k].col)}<div class="tx"><div class="sl">${SLN[k]}</div><div class="nm">${cur[k].name}</div>${chipFor(cur[k])}<span class="chip">warmth ${cur[k].w}</span>${cur[k].wp?'<span class="chip">waterproof</span>':''}</div></div>`).join('')}</div>
+ ${logged?`<div class="banner">Logged for today ✓ &nbsp;·&nbsp; next suggestion tonight</div>`:`<div class="btns"><div class="bt" data-dwell data-act="next">Another outfit</div><div class="bt" data-dwell data-act="why">Why?</div><div class="bt ${planned?'done':'pri'}" data-dwell data-act="wear">${planned?'Planned ✓':'Wear this'}</div></div>`}`;
+}
+function swap(slot){
+ const a=avail(slot),i=a.findIndex(g=>g.id===cur[slot].id);
+ if(a.length<2){const d=by(slot).filter(dirty).map(g=>g.name);flash(`No other clean ${SLN[slot].toLowerCase()} · in basket: ${d.join(', ')||'none'}`);return;}
+ cur[slot]=a[(i+1)%a.length];planned=false;renderOutfit();
+}
+function whyHTML(){
+ const s=curS(),all=(function(){const pool={};SL.forEach(k=>pool[k]=by(k));return combos(pool);})(),best=all[0];
+ const bi=SL.map(k=>best[k]).filter(dirty);
+ const tip=bi.length&&best.s.tot-s.tot>=4?`<div class="tip">Wash-day tip: with ${bi.map(g=>g.name).join(' + ')} (in the basket) this would score ${best.s.tot}% (+${best.s.tot-s.tot}). Wash them to unlock it.</div>`:'';
+ const bar=(k,v,t)=>`<div class="sc"><span class="k">${k}</span><span class="b"><i style="width:${Math.round(v*100)}%"></i></span><span class="v">${Math.round(v*100)}</span></div>`;
+ return `<div class="ovh">Why this outfit · ${s.tot}%</div><div class="ovs">Four checks, weighted: weather 35 · colour 25 · calendar 20 · freshness 20</div>
+ <div style="margin-top:22px">${bar('Weather',s.W)}${bar('Colour',s.C)}${bar('Calendar',s.K)}${bar('Freshness',s.F)}</div>
+ <div class="why" style="margin-top:20px"><b>Warmth ${s.warm}/${NEED}</b> needed at 4°.<br><b>${s.wpTxt?'Waterproof: '+s.wpTxt:'Nothing waterproof'}</b> · rain 70% until 12:00.<br><b>Colour:</b> ${s.cl}.<br><b>Calendar:</b> ${Math.round(s.smart*4)} of 4 pieces smart-ish for the 14:00 thesis meeting (target: smart-casual).<br>${s.low?`<b>${s.low.name}:</b> ${s.low.max-s.low.wears} wear${s.low.max-s.low.wears===1?'':'s'} left before the wash.`:''}</div>${tip}
+ <div class="ovb"><div class="bt pri" data-dwell data-act="close">Got it</div></div>`;
+}
+
+/* ---------------- widget 3: wardrobe ---------------- */
+function renderWard(){
+ const n={clean:0,worn:0,dirty:0};G.forEach(g=>n[stOf(g)]++);
+ $('#w3').innerHTML=`<div class="lab">${MX.icon('health',34)}Wardrobe</div><div class="big2">${n.dirty}<small>in basket</small></div>
+ <div class="sbar"><i style="flex:${n.clean||.01};background:var(--acc)"></i><i style="flex:${n.worn||.01};background:var(--faint)"></i><i style="flex:${n.dirty||.01};background:#e07a6b"></i></div>
+ <div class="leg"><span><b>${n.clean}</b> clean</span><span><b>${n.worn}</b> worn</span><span><b>${n.dirty}</b> dirty</span></div><div class="hnt">Hold to open</div>`;
+}
+function laundryHTML(){
+ const rows=st=>G.filter(g=>stOf(g)===st).map(g=>`<div class="rw" ${st==='dirty'?'':`data-dwell data-act="flag" data-id="${g.id}"`}>${sil(g.slot,g.col).replace('class="sil"','')}<span>${g.name}</span>${chipFor(g)}</div>`).join('');
+ const c=st=>G.filter(g=>stOf(g)===st).length;
+ return `<div class="ovh">Wardrobe · ${G.length} items</div><div class="ovs">Hold an item to flag it dirty (spill, sweat)</div>
+ <div class="grp"><span>In basket</span><span>${c('dirty')}</span></div>${rows('dirty')||'<div class="ovs">Empty</div>'}
+ <div class="grp"><span>Worn · can re-wear</span><span>${c('worn')}</span></div>${rows('worn')}
+ <div class="grp"><span>Clean</span><span>${c('clean')}</span></div>${rows('clean')}
+ <div class="ovb"><div class="bt pri" data-dwell data-act="wash">Mark basket as washed</div><div class="bt" data-dwell data-act="close">Close</div></div>`;
+}
+
+/* ---------------- widget 4: outfit check ---------------- */
+function renderCheck(){
+ const w=$('#w4');w.classList.toggle('ready',planned&&!logged);
+ w.innerHTML=`<div class="lab">${MX.icon('today',34)}Outfit check</div><div class="vf"><i></i><i></i><i></i><i></i><span>${logged?'<b>Logged today ✓</b>':planned?'<b>Plan ready</b><br>Hold to snap &amp; log':'Hold to snap<br>what you\'re taking'}</span><div class="shut"></div></div><div class="hnt">${logged?'4 items logged 07:42':'Last: yesterday · 4 items'}</div>`;
+}
+function snapStart(){
+ snap={n:3,det:null};
+ $('#ov').innerHTML=`<div class="ovh">Outfit check</div><div class="ovs">Hold up what you're taking. Layers hidden under a coat can't be seen, so the plan is used as the starting guess.</div><div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="cnt" id="cnt">3</div></div><div class="ovb"><div class="bt" data-dwell data-act="snapskip">Skip countdown</div><div class="bt" data-dwell data-act="close">Cancel</div></div>`;
+ $('#ov').classList.add('open');clearInterval(snap.t);
+ snap.t=setInterval(()=>{snap.n--;const c=$('#cnt');if(snap.n<=0){clearInterval(snap.t);snapDetect();}else if(c)c.textContent=snap.n;},800);
+}
+function snapDetect(){
+ clearInterval(snap.t);
+ const conf={layer:96,top:91,bottom:88,shoes:61};
+ const other=g=>by('shoes').find(x=>x.id!==g.id);
+ snap.det={};SL.forEach(k=>snap.det[k]={g:cur[k],c:conf[k],ok:conf[k]>=75});
+ snap.alt=other(cur.shoes);drawDetect();
+}
+function drawDetect(){
+ const d=snap.det,unresolved=SL.some(k=>!d[k].ok);
+ $('#ov').innerHTML=`<div class="ovh">I see ${SL.length} items</div><div class="ovs">Anything under 75% needs your OK before it counts.</div><div style="margin-top:14px">${SL.map(k=>`<div class="det ${d[k].c<75&&!d[k].ok?'low':''}">${sil(k,d[k].g.col).replace('class="sil"','')}<span>${d[k].g.name}</span><span class="cf">${d[k].ok&&d[k].c<75?'confirmed':d[k].c+'%'}<i><b style="width:${d[k].c}%"></b></i></span></div>`).join('')}</div>
+ ${unresolved?`<div class="ask"><p>Shoes: not sure. Which pair?</p><div class="btns"><div class="bt" data-dwell data-act="pick" data-id="${d.shoes.g.id}">${d.shoes.g.name}</div><div class="bt" data-dwell data-act="pick" data-id="${snap.alt.id}">${snap.alt.name}</div></div></div>`:''}
+ <div class="ovb"><div class="bt ${unresolved?'off':'pri'}" data-dwell data-act="log">Confirm &amp; log</div><div class="bt" data-dwell data-act="close">Cancel</div></div>`;
+}
+function logIt(){
+ const lines=[];
+ SL.forEach(k=>{const g=snap.det[k].g,real=G.find(x=>x.id===g.id);real.wears++;cur[k]=real;if(real.wears>=real.max)lines.push(real.name+' → basket');else if(real.max<=5)lines.push(`${real.name} ${real.wears}/${real.max}`);});
+ logged=true;ovClose();renderAll();flash('Logged 4 items · '+lines.join(' · '));
+}
+
+/* ---------------- plumbing ---------------- */
+const ov=$('#ov');
+function ovClose(){clearInterval(snap&&snap.t);ov.classList.remove('open');}
+function renderAll(){renderOutfit();renderWard();renderCheck();}
+function render(){renderAll();}
+function act(a,el){
+ switch(a){
+  case 'swap':return swap(el.dataset.slot);
+  case 'next':ri=(ri+1)%Math.min(6,rank.length);cur={...rank[ri]};planned=false;return renderOutfit();
+  case 'why':ov.innerHTML=whyHTML();return ov.classList.add('open');
+  case 'wear':planned=true;renderOutfit();renderCheck();return flash('Plan saved · snap at the door to log it');
+  case 'close':return ovClose();
+  case 'flag':{const g=G.find(x=>x.id===el.dataset.id);if(avail(g.slot).length<2)return flash(`That's your last clean ${SLN[g.slot].toLowerCase()}. Wash something first.`);g.dirty=1;ov.innerHTML=laundryHTML();recompute(true);return renderAll();}
+  case 'wash':{const n=G.filter(dirty).length;G.forEach(g=>{if(dirty(g)){g.dirty=0;g.wears=0;}});ov.innerHTML=laundryHTML();recompute(true);renderAll();return flash(`${n} items washed · more outfits unlocked`);}
+  case 'snapskip':return snapDetect();
+  case 'pick':{const g=G.find(x=>x.id===el.dataset.id);snap.det.shoes={g,c:61,ok:true};return drawDetect();}
+  case 'log':return logIt();
+ }
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&MX.stage.contains(a))act(a.dataset.act,a);});
+$('#w3').onclick=()=>{ov.innerHTML=laundryHTML();ov.classList.add('open');};
+$('#w4').onclick=()=>{if(logged)return flash('Already logged today.');snapStart();};
+$('#back').onclick=()=>flash('Back to overview (demo)');
+$('#tw').onclick=function(){this.classList.toggle('on');MX.stage.classList.toggle('show-w',this.classList.contains('on'));};
+$('#rs').onclick=()=>{ovClose();reset();};
+reset();
+})();</script></body></html>

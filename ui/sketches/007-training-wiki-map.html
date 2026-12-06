@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Training wiki map</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:12px 10px 18px;color:var(--foreground);font-size:14px;line-height:1.5}
+h2{font-size:20px;font-weight:600}.sub{color:var(--muted-foreground);max-width:680px;margin:2px 0 14px}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;position:relative}
+.st{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--card);cursor:pointer;position:relative;transition:border-color .15s,transform .15s}
+.st:hover{transform:translateY(-1px)}
+.st.on{border-color:var(--foreground)}
+.st .n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-foreground)}
+.st h3{font-size:16px;margin:2px 0 4px}
+.st p{font-size:13px;color:var(--muted-foreground)}
+.st::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--muted-foreground);font-size:14px;background:var(--background,transparent)}
+.st:last-child::after{content:"↺";right:10px;top:12px;transform:none}
+.pill{display:inline-block;font-size:11px;border:1px solid var(--border);border-radius:20px;padding:1px 9px;margin:6px 5px 0 0;color:var(--muted-foreground)}
+.pill.w{border-color:#d9a441;color:#d9a441}.pill.r{border-color:#4aa3d9;color:#4aa3d9}.pill.y{border-style:dashed}
+.det{margin-top:14px;border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--card)}
+.det h3{font-size:16px;margin-bottom:6px}
+.det table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.det td,.det th{border-top:1px solid var(--border);padding:5px 8px;text-align:left;vertical-align:top}
+.det th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground);font-weight:600}
+.legend{margin-top:12px;font-size:12px;color:var(--muted-foreground)}
+</style></head><body><div class="wrap">
+<h2>Training wiki: from note to principle to session</h2>
+<p class="sub">Seven stages, one loop. Knowledge only moves right when it earns it, and results flow back left. Click a stage for its Notion fields and what the mirror reads or writes.</p>
+<div class="flow" id="f"></div>
+<div class="det" id="d"></div>
+<p class="legend"><span class="pill w">mirror writes</span><span class="pill r">mirror reads</span><span class="pill y">you write in Notion</span></p>
+</div>
+<script>
+const S=[
+{n:'1 · Capture',t:'Inbox',p:'Anything, fast. Zero formatting.',tags:[['y','you'],['w','voice note from mirror']],
+ db:'Notes (status = Inbox)',desc:'Papers, coach corrections, podcast ideas, your own observations. The mirror can file a voice note here straight after a session ("left shin bruised on kicks, check shin guard").',
+ f:[['Title','title'],['Type','select: paper · coach · experiment · observation'],['Source','url / DOI / person'],['Status','select: Inbox → Processed → Consolidated'],['Created','date']]},
+{n:'2 · Process',t:'Literature & field notes',p:'One claim per note, in your own words.',tags:[['y','you']],
+ db:'Notes (status = Processed)',desc:'Rewrite the claim, say how strong the evidence is, and link it to a topic. This is where "a paper says X" becomes "X, in athletes like me, with this effect size".',
+ f:[['Claim','text (one sentence)'],['Evidence level','select: anecdote · observational · RCT · meta-analysis'],['Population','text (trained? sport? n?)'],['Topic','relation → Concepts']]},
+{n:'3 · Synthesise',t:'Concepts',p:'Evergreen notes that merge several sources.',tags:[['y','you']],
+ db:'Concepts',desc:'"Aerobic base for 3-minute rounds", "Plyometrics and tendon stiffness". Needs 2+ notes before it can leave Seedling. Contradicting notes stay visible on the page.',
+ f:[['Maturity','select: Seedling → Budding → Evergreen'],['Supporting notes','relation → Notes'],['Contradicting notes','relation → Notes'],['Confidence','select: low · medium · high']]},
+{n:'4 · Consolidate',t:'Commonplace books',p:'Principles you actually train by.',tags:[['y','you'],['r','principle of the day']],
+ db:'Principles (one commonplace book per area: Fundamentals, Conditioning, Recovery)',desc:'The shelf the mirror quotes from. A principle is one sentence plus why, how you apply it, and what would change your mind. Only Status = Consolidated is ever shown on the mirror; drafts get a "draft" chip so you can tell.',
+ f:[['Statement','text (one sentence)'],['Book','select: Fundamentals · Conditioning · Recovery · Technique'],['Why (evidence)','relation → Concepts'],['How I apply it','relation → Programs'],['Would change my mind if','text'],['Next review','date (every ~90 days)']]},
+{n:'5 · Apply',t:'Programs & session templates',p:'Blocks, weeks and progression rules.',tags:[['y','you'],['r','today\'s session']],
+ db:'Programs → Session templates → Exercises',desc:'A block has a goal, a length and one progression rule ("+1 round at week 5, change nothing else"). Templates list timed segments, so the mirror can build the timer straight from the page.',
+ f:[['Block','goal · weeks · deload week'],['Session template','segments: kind, name, seconds, cue'],['Principles used','relation → Principles'],['Exercise','energy system · cues · video']]},
+{n:'6 · Measure',t:'Sessions, benchmarks, readiness',p:'The mirror logs these for you.',tags:[['w','sessions'],['w','benchmarks'],['w','readiness']],
+ db:'Sessions · Benchmarks · Readiness',desc:'One row per session: template, RPE, minutes, load = RPE × minutes, tags, rounds done. Readiness is three 1-5 taps. Benchmarks are dated test results (5 km, plank, squat 5RM, burpees in 3:00).',
+ f:[['Session','date · template · RPE · minutes · load (formula) · rounds · tags'],['Benchmark','test · value · date'],['Readiness','sleep · legs · energy (1-5)'],['Written by','mirror, through a queue that retries when offline']]},
+{n:'7 · Test',t:'Experiments (n = 1)',p:'Change one thing, measure, update beliefs.',tags:[['y','you'],['r','results']],
+ db:'Experiments',desc:'Real R&D: hypothesis, one changed variable, a baseline period, a metric. Outcome updates the confidence on the Concept and, if it holds up, the principle. Single-person data is noisy, so write down what else changed.',
+ f:[['Hypothesis','text'],['Variable changed','one only'],['Baseline weeks','number'],['Metric','relation → Benchmarks / Sessions'],['Result & confounders','text'],['Updates','relation → Concepts / Principles']]}
+];
+const f=document.getElementById('f'),d=document.getElementById('d');
+S.forEach((s,i)=>{const e=document.createElement('div');e.className='st';e.innerHTML=`<div class="n">${s.n}</div><h3>${s.t}</h3><p>${s.p}</p>${s.tags.map(t=>`<span class="pill ${t[0]}">${t[1]}</span>`).join('')}`;e.onclick=()=>show(i);f.appendChild(e);});
+function show(i){const s=S[i];[...f.children].forEach((c,k)=>c.classList.toggle('on',k===i));
+ d.innerHTML=`<h3>${s.n} · ${s.t}</h3><div style="color:var(--muted-foreground)"><b style="color:var(--foreground)">Notion:</b> ${s.db}</div><p style="margin-top:6px">${s.desc}</p><table><tr><th>Property</th><th>Type / content</th></tr>${s.f.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;}
+show(3);
+</script></body></html>

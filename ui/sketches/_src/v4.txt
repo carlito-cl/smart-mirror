@@ -1,0 +1,295 @@
+===CSS===
+.v4 .hd{position:absolute;left:56px;right:56px;top:40px;height:196px;border-bottom:1.5px solid var(--hair)}
+.v4 .hd .top{display:flex;justify-content:space-between;font-size:25px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.v4 .hd .top .eb{color:var(--acc)}
+.v4 .hd .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+.v4 .hd b{font-weight:200;font-size:100px;line-height:1;letter-spacing:-.01em}
+.v4 .hd .clk{font-size:110px;font-weight:100;line-height:1;letter-spacing:-.03em;color:var(--dim)}
+.v4 .w{position:absolute;left:56px;width:968px;border:1.5px solid var(--hair);border-radius:30px;padding:28px 32px;transition:border-color .2s,background .2s}
+.v4 .w .lab{margin-bottom:0}
+.v4 .show-w .w{outline:2px dashed color-mix(in srgb,var(--acc) 70%,transparent);outline-offset:7px}
+.v4 .w::before{content:attr(data-wn);position:absolute;right:26px;top:-17px;background:#000;padding:0 12px;font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);opacity:0;transition:opacity .2s}
+.v4 .show-w .w::before{opacity:1}
+/* widget 1: forecast */
+.v4 .w1{top:268px;height:196px;display:flex;align-items:center;gap:36px}
+.v4 .w1 .num{font-size:118px}
+.v4 .w1 .sub{font-size:27px;margin-top:8px}
+.v4 .w1 .chips{display:flex;flex-direction:column;gap:12px;font-size:27px;color:var(--dim)}
+.v4 .w1 .chips span b{color:var(--ink);font-weight:300}
+.v4 .w1 .hr{margin-left:auto;width:270px}
+.v4 .w1 .mbars{height:78px}
+/* widget 2: outfit */
+.v4 .w2{top:488px;height:896px;display:flex;flex-direction:column;gap:18px}
+.v4 .w2h{display:flex;justify-content:space-between;align-items:center}
+.v4 .match{font-size:34px;color:var(--acc)}.v4 .match small{font-size:.65em;color:var(--dim);margin-left:8px;letter-spacing:.1em;text-transform:uppercase}
+.v4 .pal{display:flex;align-items:center;gap:12px;font-size:27px;color:var(--dim)}
+.v4 .pal i{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--faint);display:block}
+.v4 .pal span.sp{flex:1}
+.v4 .pal .wp{border:1.5px solid var(--faint);border-radius:30px;padding:6px 18px;font-size:24px;color:var(--ink)}
+.v4 .pal .wp.warn{border-color:var(--acc);color:var(--acc)}
+.v4 .tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;flex:1;min-height:0;position:relative}
+.v4 .gt{border:1.5px solid var(--hair);border-radius:26px;padding:20px 22px;display:flex;align-items:center;gap:22px;transition:border-color .2s,background .2s;overflow:hidden}
+.v4 .gt.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.v4 .gt svg.sil{flex:none;width:150px;height:150px;overflow:visible}
+.v4 .gt .tx{min-width:0}
+.v4 .gt .sl{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.v4 .gt .nm{font-size:37px;line-height:1.1;margin:6px 0 10px}
+.v4 .chip{display:inline-block;border:1.5px solid var(--faint);border-radius:30px;padding:3px 16px;font-size:23px;color:var(--dim);margin-right:8px;margin-bottom:6px}
+.v4 .chip.ok{border-color:color-mix(in srgb,var(--acc) 60%,transparent);color:var(--acc)}
+.v4 .chip.bad{border-color:#e07a6b;color:#e07a6b}
+.v4 .btns{display:flex;gap:16px}
+.v4 .bt{flex:1;height:104px;border:1.5px solid var(--faint);border-radius:52px;display:flex;align-items:center;justify-content:center;font-size:33px;letter-spacing:.03em;transition:all .2s;text-align:center;line-height:1.1;padding:0 14px}
+.v4 .bt.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.v4 .bt.pri{border-color:var(--acc);color:var(--acc)}
+.v4 .bt.done{border-color:var(--hair);color:var(--dim);pointer-events:none}
+.v4 .banner{height:104px;border:1.5px solid var(--hair);border-radius:52px;display:flex;align-items:center;justify-content:center;font-size:31px;color:var(--acc);gap:14px}
+/* widgets 3 & 4 */
+.v4 .w3,.v4 .w4{top:1408px;height:300px;width:472px;display:flex;flex-direction:column}
+.v4 .w4{left:552px}
+.v4 .w3.dw,.v4 .w4.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.v4 .big2{font-size:70px;font-weight:200;line-height:1;margin-top:12px}.v4 .big2 small{font-size:.36em;color:var(--dim);margin-left:10px}
+.v4 .sbar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:3px;margin:16px 0 10px}
+.v4 .sbar i{display:block;height:100%}
+.v4 .leg{font-size:24px;color:var(--dim);display:flex;gap:16px;flex-wrap:wrap}
+.v4 .leg b{font-weight:300;color:var(--ink)}
+.v4 .hnt{margin-top:auto;font-size:23px;color:var(--faint);letter-spacing:.05em}
+.v4 .vf{position:relative;flex:1;margin:14px 70px 12px 0}
+.v4 .vf i{position:absolute;width:30px;height:30px;border:0 solid var(--dim)}
+.v4 .vf i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px;border-radius:8px 0 0 0}
+.v4 .vf i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
+.v4 .vf i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
+.v4 .vf i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0;border-radius:0 0 8px 0}
+.v4 .vf span{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:0 118px 0 26px;font-size:27px;color:var(--dim);text-align:left;line-height:1.25}
+.v4 .shut{position:absolute;right:30px;bottom:30px;width:84px;height:84px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.v4 .shut::after{content:"";width:56px;height:56px;border-radius:50%;background:var(--ink)}
+.v4 .w4.ready .shut,.v4 .w4.ready .vf span b{border-color:var(--acc);color:var(--acc)}.v4 .w4.ready .shut::after{background:var(--acc)}
+.v4 .w4 .vf span b{font-weight:300}
+/* overlay */
+.v4 .ov{position:absolute;left:56px;right:56px;top:268px;bottom:212px;background:#000;border:1.5px solid var(--hair);border-radius:30px;padding:30px 36px;opacity:0;pointer-events:none;transform:translateY(30px);transition:opacity .3s,transform .3s;z-index:20;display:flex;flex-direction:column}
+.v4 .ov.open{opacity:1;pointer-events:auto;transform:none}
+.v4 .grp{font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:20px 0 6px;display:flex;justify-content:space-between}
+.v4 .rw{display:flex;align-items:center;gap:22px;border:1.5px solid transparent;border-radius:20px;padding:0 14px;height:70px;font-size:34px;transition:border-color .2s,background .2s}
+.v4 .rw svg{width:56px;height:56px;flex:none;overflow:visible}
+.v4 .rw .chip{margin:0 0 0 auto}
+.v4 .rw.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.v4 .ovb{margin-top:auto;display:flex;gap:16px;padding-top:22px}
+.v4 .ovh{font-size:44px;font-weight:200}
+.v4 .ovs{font-size:28px;color:var(--dim);margin-top:6px}
+.v4 .sc{display:flex;align-items:center;gap:20px;font-size:32px;margin:12px 0}
+.v4 .sc .k{width:210px;color:var(--dim)}
+.v4 .sc .b{flex:1;height:14px;background:var(--hair);border-radius:7px;overflow:hidden}
+.v4 .sc .b i{display:block;height:100%;background:var(--acc)}
+.v4 .sc .v{width:74px;text-align:right}
+.v4 .why{font-size:30px;line-height:1.4;color:var(--dim);margin:6px 0}
+.v4 .why b{color:var(--ink);font-weight:300}
+.v4 .tip{margin-top:20px;border:1.5px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:22px;padding:18px 24px;font-size:30px;color:var(--acc);line-height:1.3}
+.v4 .cnt{font-size:260px;font-weight:100;line-height:1}
+.v4 .det{display:flex;align-items:center;gap:22px;height:104px;font-size:34px}
+.v4 .det svg{width:64px;height:64px;flex:none}
+.v4 .det .cf{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:27px;color:var(--dim)}
+.v4 .det .cf i{display:block;width:150px;height:10px;background:var(--hair);border-radius:5px;overflow:hidden}
+.v4 .det .cf i b{display:block;height:100%;background:var(--acc)}
+.v4 .det.low .cf i b{background:#e07a6b}
+.v4 .ask{margin:6px 0 4px;border:1.5px solid #e07a6b;border-radius:22px;padding:18px 20px}
+.v4 .ask p{font-size:29px;color:#e07a6b;margin-bottom:14px}
+.v4 .ask .btns .bt{height:92px;font-size:30px}
+.v4 .bt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.v4 .bt.off{opacity:.35;pointer-events:none}
+.v4 .back{position:absolute;left:56px;right:56px;bottom:36px;height:100px;border:1.5px solid var(--faint);border-radius:55px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:40px;letter-spacing:.04em;transition:border-color .2s,background .2s}
+.v4 .back.dw{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.v4 .toast{position:absolute;left:56px;right:56px;top:1720px;height:50px;display:flex;align-items:center;justify-content:center;background:#000;border:1.5px solid var(--acc);color:var(--acc);border-radius:25px;padding:0 24px;font-size:26px;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
+.v4 .toast.on{opacity:1}
+===HTML===
+<div class="wrap">
+ <div class="stagebox"><div class="stage v4 show-w" id="st">
+  <div class="hd">
+   <div class="top"><span class="dte">Thursday 3 December</span><span class="eb">Overview › Weather module · 4 widgets</span></div>
+   <div class="row"><b>Weather</b><span class="clk">07:42</span></div>
+  </div>
+  <div class="w w1" data-wn="widget 1 · forecast">
+   <div><div class="num">4°</div><div class="sub">Light rain · H 7° L 2°</div></div>
+   <div class="chips"><span>Feels like <b>1°</b></span><span>Rain <b>70%</b> until 12:00</span><span>Wind <b>18</b> km/h</span></div>
+   <div class="hr"><div class="mbars"><i class="now" style="height:30px"></i><i style="height:40px"></i><i style="height:50px"></i><i style="height:62px"></i><i style="height:62px"></i><i style="height:50px"></i></div><div class="mlab"><span>now</span><span>+5 h</span></div></div>
+  </div>
+  <div class="w w2" data-wn="widget 2 · outfit suggestion" id="w2"></div>
+  <div class="w w3" data-wn="widget 3 · wardrobe" id="w3" data-dwell></div>
+  <div class="w w4" data-wn="widget 4 · outfit check" id="w4" data-dwell></div>
+  <div class="ov" id="ov"></div>
+  <div class="back" id="back" data-dwell><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to overview</div>
+  <div class="toast" id="toast"></div>
+ </div></div>
+ <div class="notes">
+  <h2>D · Weather module with an outfit widget</h2>
+  <div class="stance">One module, four widgets. The module is the page; widgets are the parts.</div>
+  <h3>Try it</h3>
+  <ul>
+   <li><b>Hold on a garment</b> to swap it for another <i>clean</i> one. The score updates live.</li>
+   <li><b>Another outfit</b> steps through the ranked list. <b>Why?</b> shows the maths.</li>
+   <li><b>Hold on Wardrobe</b> to see clean / worn / dirty. Hold an item to flag a spill, then <i>Mark basket as washed</i> and watch the options grow.</li>
+   <li><b>Wear this</b>, then <b>Outfit check</b>. The shoes come back at 61% confidence and ask you to confirm. Logging bumps wear counts.</li>
+  </ul>
+  <h3>Controls</h3>
+  <button class="btn on" id="tw">Widget outlines</button><button class="btn" id="rs">Reset demo</button>
+  <h3>Accent colour</h3>
+  <span class="sw" data-c="#ffb454"></span><span class="sw" data-c="#8fd3ff"></span><span class="sw" data-c="#7ef0c5"></span>
+ </div>
+</div>
+===JS===
+const $=MX.$,$$=MX.$$;
+const SL=['layer','top','bottom','shoes'],SLN={layer:'Layer',top:'Top',bottom:'Bottom',shoes:'Shoes'};
+const SIL={
+ layer:'<path d="M32 10 8 30l6 40 12-2 2-32v54h44V36l2 32 12 2 6-40L68 10C64 18 36 18 32 10Z"/><path d="M50 17v73" fill="none"/>',
+ top:'<path d="M30 12 10 26l10 14 8-6v54h44V34l8 6 10-14L70 12C66 20 34 20 30 12Z"/>',
+ bottom:'<path d="M28 8h44l4 84H56L50 40 44 92H24Z"/>',
+ shoes:'<path d="M6 60c0-12 16-14 24-8l10-8 10 12c14 2 32 4 44 14v8H6Z"/><path d="M6 78h88" fill="none"/>'
+};
+const sil=(slot,col)=>`<svg class="sil" viewBox="0 0 100 100" fill="${col}" stroke="rgba(244,241,234,.6)" stroke-width="2" stroke-linejoin="round">${SIL[slot]}</svg>`;
+const BASE=[
+ {id:'parka',slot:'layer',name:'Olive parka',col:'#6b7a4a',cn:'olive',w:4,wp:1,max:20,wears:2,tags:[]},
+ {id:'coat',slot:'layer',name:'Black wool coat',col:'#1c1c1c',cn:'black',w:4,wp:0,max:20,wears:3,tags:['smart']},
+ {id:'denim',slot:'layer',name:'Denim jacket',col:'#4a6a8f',cn:'denim',w:2,wp:0,max:15,wears:0,tags:[]},
+ {id:'white',slot:'top',name:'White tee',col:'#ece8df',cn:'white',w:1,wp:0,max:2,wears:0,tags:[]},
+ {id:'knit',slot:'top',name:'Navy knit',col:'#23324f',cn:'navy',w:3,wp:0,max:5,wears:1,tags:['smart']},
+ {id:'hood',slot:'top',name:'Grey hoodie',col:'#8a8d91',cn:'grey',w:3,wp:0,max:3,wears:1,y:1,tags:[]},
+ {id:'btee',slot:'top',name:'Black tee',col:'#1a1a1a',cn:'black',w:1,wp:0,max:2,wears:2,tags:[]},
+ {id:'jeans',slot:'bottom',name:'Dark jeans',col:'#2e3b55',cn:'indigo',w:2,wp:0,max:4,wears:2,y:1,tags:[]},
+ {id:'chino',slot:'bottom',name:'Black chinos',col:'#222222',cn:'black',w:2,wp:0,max:5,wears:5,tags:['smart']},
+ {id:'jog',slot:'bottom',name:'Grey joggers',col:'#6d6f73',cn:'grey',w:2,wp:0,max:3,wears:3,tags:[]},
+ {id:'snk',slot:'shoes',name:'White sneakers',col:'#e8e8e8',cn:'white',w:1,wp:0,max:40,wears:12,tags:[]},
+ {id:'boot',slot:'shoes',name:'Black boots',col:'#222222',cn:'black',w:3,wp:1,max:40,wears:4,tags:['smart']}
+];
+const NEED=9;
+let G,cur,rank,ri,planned,logged,snap;
+const dirty=g=>g.dirty||g.wears>=g.max;
+const stOf=g=>dirty(g)?'dirty':g.wears?'worn':'clean';
+const by=slot=>G.filter(g=>g.slot===slot);
+const avail=slot=>by(slot).filter(g=>!dirty(g));
+function hsl(h){const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+ let s=d?d/(1-Math.abs(2*l-1)):0,hh=0;if(d){hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh=(hh*60+360)%360;}return{h:hh,s,l};}
+const hd=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d;};
+function colour(items){
+ const ch=items.filter(i=>{const c=hsl(i.col);return c.s>=.22&&c.l>=.18&&c.l<=.85;}),cl=[];
+ ch.forEach(i=>{const h=hsl(i.col).h,f=cl.find(c=>hd(c.h,h)<45);if(!f)cl.push({h,n:i.cn});});
+ if(!cl.length)return[.85,'Neutral base · safe'];
+ if(cl.length===1)return[1,'Tonal · '+cl[0].n];
+ if(cl.length===2){const d=hd(cl[0].h,cl[1].h);return d>=120?[.92,cl[0].n+' + '+cl[1].n+' · complementary']:d<70?[.85,cl[0].n+' + '+cl[1].n+' · analogous']:[.6,cl[0].n+' + '+cl[1].n+' · a bit busy'];}
+ return[.4,'3+ colours · busy'];
+}
+function score(o){
+ const it=SL.map(s=>o[s]),warm=o.layer.w+o.top.w+o.bottom.w,r=warm/NEED;
+ const wm=r>=1?(r>1.5?.8:1):Math.max(.2,r),wpS=o.layer.wp?1:o.shoes.wp?.75:.35,W=.6*wm+.4*wpS;
+ const [C,cl]=colour(it);
+ const smart=it.filter(i=>i.tags.includes('smart')).length/4,K=Math.max(0,1-Math.abs(smart-.5)*1.2);
+ const avg=it.reduce((a,i)=>a+i.wears/i.max,0)/4,F=Math.max(0,1-.5*avg-.15*it.filter(i=>i.y).length);
+ const tot=Math.round(100*(.35*W+.25*C+.2*K+.2*F));
+ const low=it.filter(i=>i.max<=20).sort((a,b)=>(b.wears/b.max)-(a.wears/a.max))[0];
+ return{tot,W,C,K,F,warm,cl,wpTxt:o.layer.wp?o.layer.name:o.shoes.wp?o.shoes.name+' only':null,smart,low};
+}
+function combos(pool){const out=[];pool.layer.forEach(l=>pool.top.forEach(t=>pool.bottom.forEach(b=>pool.shoes.forEach(s=>{const o={layer:l,top:t,bottom:b,shoes:s};o.s=score(o);out.push(o);}))));return out.sort((a,b)=>b.s.tot-a.s.tot);}
+function recompute(keep){
+ const pool={};SL.forEach(s=>pool[s]=avail(s));
+ rank=combos(pool);ri=0;if(!keep||!cur||SL.some(s=>dirty(cur[s])))cur={...rank[0]};
+}
+function reset(){G=JSON.parse(JSON.stringify(BASE));planned=false;logged=false;recompute();render();}
+function flash(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(()=>e.classList.remove('on'),3200);}
+
+/* ---------------- widget 2: outfit ---------------- */
+function curS(){cur.s=score(cur);return cur.s;}
+function chipFor(g){const s=stOf(g);return s==='clean'?'<span class="chip ok">Clean</span>':s==='worn'?`<span class="chip">Worn ${g.wears}/${g.max}</span>`:'<span class="chip bad">In basket</span>';}
+function renderOutfit(){
+ const s=curS(),w2=$('#w2');
+ const wp=s.wpTxt?(cur.layer.wp?`Waterproof ✓ ${cur.layer.name}`:`Waterproof: ${s.wpTxt} · take umbrella`):'Not waterproof · take umbrella';
+ w2.innerHTML=`<div class="w2h"><span class="lab">${MX.icon('home',36)}Outfit for today</span><span class="match">${s.tot}<small>% match</small></span></div>
+ <div class="pal">${SL.map(k=>`<i style="background:${cur[k].col}"></i>`).join('')}<span>${s.cl}</span><span class="sp"></span><span class="wp ${cur.layer.wp?'':'warn'}">${wp}</span></div>
+ <div class="tiles" id="tiles">${SL.map(k=>`<div class="gt" data-dwell data-act="swap" data-slot="${k}">${sil(k,cur[k].col)}<div class="tx"><div class="sl">${SLN[k]}</div><div class="nm">${cur[k].name}</div>${chipFor(cur[k])}<span class="chip">warmth ${cur[k].w}</span>${cur[k].wp?'<span class="chip">waterproof</span>':''}</div></div>`).join('')}</div>
+ ${logged?`<div class="banner">Logged for today ✓ &nbsp;·&nbsp; next suggestion tonight</div>`:`<div class="btns"><div class="bt" data-dwell data-act="next">Another outfit</div><div class="bt" data-dwell data-act="why">Why?</div><div class="bt ${planned?'done':'pri'}" data-dwell data-act="wear">${planned?'Planned ✓':'Wear this'}</div></div>`}`;
+}
+function swap(slot){
+ const a=avail(slot),i=a.findIndex(g=>g.id===cur[slot].id);
+ if(a.length<2){const d=by(slot).filter(dirty).map(g=>g.name);flash(`No other clean ${SLN[slot].toLowerCase()} · in basket: ${d.join(', ')||'none'}`);return;}
+ cur[slot]=a[(i+1)%a.length];planned=false;renderOutfit();
+}
+function whyHTML(){
+ const s=curS(),all=(function(){const pool={};SL.forEach(k=>pool[k]=by(k));return combos(pool);})(),best=all[0];
+ const bi=SL.map(k=>best[k]).filter(dirty);
+ const tip=bi.length&&best.s.tot-s.tot>=4?`<div class="tip">Wash-day tip: with ${bi.map(g=>g.name).join(' + ')} (in the basket) this would score ${best.s.tot}% (+${best.s.tot-s.tot}). Wash them to unlock it.</div>`:'';
+ const bar=(k,v,t)=>`<div class="sc"><span class="k">${k}</span><span class="b"><i style="width:${Math.round(v*100)}%"></i></span><span class="v">${Math.round(v*100)}</span></div>`;
+ return `<div class="ovh">Why this outfit · ${s.tot}%</div><div class="ovs">Four checks, weighted: weather 35 · colour 25 · calendar 20 · freshness 20</div>
+ <div style="margin-top:22px">${bar('Weather',s.W)}${bar('Colour',s.C)}${bar('Calendar',s.K)}${bar('Freshness',s.F)}</div>
+ <div class="why" style="margin-top:20px"><b>Warmth ${s.warm}/${NEED}</b> needed at 4°.<br><b>${s.wpTxt?'Waterproof: '+s.wpTxt:'Nothing waterproof'}</b> · rain 70% until 12:00.<br><b>Colour:</b> ${s.cl}.<br><b>Calendar:</b> ${Math.round(s.smart*4)} of 4 pieces smart-ish for the 14:00 thesis meeting (target: smart-casual).<br>${s.low?`<b>${s.low.name}:</b> ${s.low.max-s.low.wears} wear${s.low.max-s.low.wears===1?'':'s'} left before the wash.`:''}</div>${tip}
+ <div class="ovb"><div class="bt pri" data-dwell data-act="close">Got it</div></div>`;
+}
+
+/* ---------------- widget 3: wardrobe ---------------- */
+function renderWard(){
+ const n={clean:0,worn:0,dirty:0};G.forEach(g=>n[stOf(g)]++);
+ $('#w3').innerHTML=`<div class="lab">${MX.icon('health',34)}Wardrobe</div><div class="big2">${n.dirty}<small>in basket</small></div>
+ <div class="sbar"><i style="flex:${n.clean||.01};background:var(--acc)"></i><i style="flex:${n.worn||.01};background:var(--faint)"></i><i style="flex:${n.dirty||.01};background:#e07a6b"></i></div>
+ <div class="leg"><span><b>${n.clean}</b> clean</span><span><b>${n.worn}</b> worn</span><span><b>${n.dirty}</b> dirty</span></div><div class="hnt">Hold to open</div>`;
+}
+function laundryHTML(){
+ const rows=st=>G.filter(g=>stOf(g)===st).map(g=>`<div class="rw" ${st==='dirty'?'':`data-dwell data-act="flag" data-id="${g.id}"`}>${sil(g.slot,g.col).replace('class="sil"','')}<span>${g.name}</span>${chipFor(g)}</div>`).join('');
+ const c=st=>G.filter(g=>stOf(g)===st).length;
+ return `<div class="ovh">Wardrobe · ${G.length} items</div><div class="ovs">Hold an item to flag it dirty (spill, sweat)</div>
+ <div class="grp"><span>In basket</span><span>${c('dirty')}</span></div>${rows('dirty')||'<div class="ovs">Empty</div>'}
+ <div class="grp"><span>Worn · can re-wear</span><span>${c('worn')}</span></div>${rows('worn')}
+ <div class="grp"><span>Clean</span><span>${c('clean')}</span></div>${rows('clean')}
+ <div class="ovb"><div class="bt pri" data-dwell data-act="wash">Mark basket as washed</div><div class="bt" data-dwell data-act="close">Close</div></div>`;
+}
+
+/* ---------------- widget 4: outfit check ---------------- */
+function renderCheck(){
+ const w=$('#w4');w.classList.toggle('ready',planned&&!logged);
+ w.innerHTML=`<div class="lab">${MX.icon('today',34)}Outfit check</div><div class="vf"><i></i><i></i><i></i><i></i><span>${logged?'<b>Logged today ✓</b>':planned?'<b>Plan ready</b><br>Hold to snap &amp; log':'Hold to snap<br>what you\'re taking'}</span><div class="shut"></div></div><div class="hnt">${logged?'4 items logged 07:42':'Last: yesterday · 4 items'}</div>`;
+}
+function snapStart(){
+ snap={n:3,det:null};
+ $('#ov').innerHTML=`<div class="ovh">Outfit check</div><div class="ovs">Hold up what you're taking. Layers hidden under a coat can't be seen, so the plan is used as the starting guess.</div><div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="cnt" id="cnt">3</div></div><div class="ovb"><div class="bt" data-dwell data-act="snapskip">Skip countdown</div><div class="bt" data-dwell data-act="close">Cancel</div></div>`;
+ $('#ov').classList.add('open');clearInterval(snap.t);
+ snap.t=setInterval(()=>{snap.n--;const c=$('#cnt');if(snap.n<=0){clearInterval(snap.t);snapDetect();}else if(c)c.textContent=snap.n;},800);
+}
+function snapDetect(){
+ clearInterval(snap.t);
+ const conf={layer:96,top:91,bottom:88,shoes:61};
+ const other=g=>by('shoes').find(x=>x.id!==g.id);
+ snap.det={};SL.forEach(k=>snap.det[k]={g:cur[k],c:conf[k],ok:conf[k]>=75});
+ snap.alt=other(cur.shoes);drawDetect();
+}
+function drawDetect(){
+ const d=snap.det,unresolved=SL.some(k=>!d[k].ok);
+ $('#ov').innerHTML=`<div class="ovh">I see ${SL.length} items</div><div class="ovs">Anything under 75% needs your OK before it counts.</div><div style="margin-top:14px">${SL.map(k=>`<div class="det ${d[k].c<75&&!d[k].ok?'low':''}">${sil(k,d[k].g.col).replace('class="sil"','')}<span>${d[k].g.name}</span><span class="cf">${d[k].ok&&d[k].c<75?'confirmed':d[k].c+'%'}<i><b style="width:${d[k].c}%"></b></i></span></div>`).join('')}</div>
+ ${unresolved?`<div class="ask"><p>Shoes: not sure. Which pair?</p><div class="btns"><div class="bt" data-dwell data-act="pick" data-id="${d.shoes.g.id}">${d.shoes.g.name}</div><div class="bt" data-dwell data-act="pick" data-id="${snap.alt.id}">${snap.alt.name}</div></div></div>`:''}
+ <div class="ovb"><div class="bt ${unresolved?'off':'pri'}" data-dwell data-act="log">Confirm &amp; log</div><div class="bt" data-dwell data-act="close">Cancel</div></div>`;
+}
+function logIt(){
+ const lines=[];
+ SL.forEach(k=>{const g=snap.det[k].g,real=G.find(x=>x.id===g.id);real.wears++;cur[k]=real;if(real.wears>=real.max)lines.push(real.name+' → basket');else if(real.max<=5)lines.push(`${real.name} ${real.wears}/${real.max}`);});
+ logged=true;ovClose();renderAll();flash('Logged 4 items · '+lines.join(' · '));
+}
+
+/* ---------------- plumbing ---------------- */
+const ov=$('#ov');
+function ovClose(){clearInterval(snap&&snap.t);ov.classList.remove('open');}
+function renderAll(){renderOutfit();renderWard();renderCheck();}
+function render(){renderAll();}
+function act(a,el){
+ switch(a){
+  case 'swap':return swap(el.dataset.slot);
+  case 'next':ri=(ri+1)%Math.min(6,rank.length);cur={...rank[ri]};planned=false;return renderOutfit();
+  case 'why':ov.innerHTML=whyHTML();return ov.classList.add('open');
+  case 'wear':planned=true;renderOutfit();renderCheck();return flash('Plan saved · snap at the door to log it');
+  case 'close':return ovClose();
+  case 'flag':{const g=G.find(x=>x.id===el.dataset.id);if(avail(g.slot).length<2)return flash(`That's your last clean ${SLN[g.slot].toLowerCase()}. Wash something first.`);g.dirty=1;ov.innerHTML=laundryHTML();recompute(true);return renderAll();}
+  case 'wash':{const n=G.filter(dirty).length;G.forEach(g=>{if(dirty(g)){g.dirty=0;g.wears=0;}});ov.innerHTML=laundryHTML();recompute(true);renderAll();return flash(`${n} items washed · more outfits unlocked`);}
+  case 'snapskip':return snapDetect();
+  case 'pick':{const g=G.find(x=>x.id===el.dataset.id);snap.det.shoes={g,c:61,ok:true};return drawDetect();}
+  case 'log':return logIt();
+ }
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&MX.stage.contains(a))act(a.dataset.act,a);});
+$('#w3').onclick=()=>{ov.innerHTML=laundryHTML();ov.classList.add('open');};
+$('#w4').onclick=()=>{if(logged)return flash('Already logged today.');snapStart();};
+$('#back').onclick=()=>flash('Back to overview (demo)');
+$('#tw').onclick=function(){this.classList.toggle('on');MX.stage.classList.toggle('show-w',this.classList.contains('on'));};
+$('#rs').onclick=()=>{ovClose();reset();};
+reset();
