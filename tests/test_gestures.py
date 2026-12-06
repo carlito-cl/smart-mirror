@@ -108,7 +108,7 @@ def test_second_pinch_gives_second_click():
 
 
 def test_pinch_shorter_than_confirm_does_not_click():
-    eng, sink = make(confirm_s=0.05)
+    eng, sink = make(confirm_s=0.08)
     t = feed(eng, make_hand(), 5, 0.0)
     t = feed(eng, make_hand("left"), 1, t)   # 33 ms < 50 ms
     t = feed(eng, make_hand(), 5, t)
@@ -116,12 +116,12 @@ def test_pinch_shorter_than_confirm_does_not_click():
 
 
 def test_hysteresis_keeps_button_held_between_thresholds():
-    eng, sink = make()   # down 0.35, up 0.55
+    eng, sink = make()   # down 0.40, up 0.70
     t = feed(eng, make_hand(), 5, 0.0)
     t = feed(eng, make_hand("left", ratio=0.05), 5, t)
-    t = feed(eng, make_hand("left", ratio=0.45), 10, t)   # between 0.35 and 0.55
+    t = feed(eng, make_hand("left", ratio=0.55), 10, t)   # between down (0.40) and up (0.70)
     assert sink.buttons() == [("left", True)]
-    t = feed(eng, make_hand("left", ratio=0.70), 3, t)    # above 0.55
+    t = feed(eng, make_hand("left", ratio=0.90), 3, t)    # above 0.70
     assert sink.buttons() == [("left", True), ("left", False)]
 
 
@@ -165,3 +165,67 @@ def test_both_pinched_smaller_distance_wins_and_other_ignored():
     hand[12] = hand[4] + np.array([0.02, 0.0])   # middle tip also near thumb, but farther than index
     t = feed(eng, hand, 10, 0.0)
     assert sink.buttons() == [("left", True)]
+
+
+def test_deliberate_right_pinch_clicks_at_measured_ratio():
+    # measured on the real camera: deliberate right pinches read 0.17-0.29
+    eng, sink = make()
+    t = feed(eng, make_hand(), 5, 0.0)
+    t = feed(eng, make_hand("right", ratio=0.25), 10, t)
+    t = feed(eng, make_hand(), 5, t)
+    assert sink.buttons() == [("right", True), ("right", False)]
+
+
+def test_relaxed_middle_finger_near_thumb_is_not_a_right_click():
+    # measured on the real camera: a relaxed hand drifts to 0.4-0.7 on the right ratio
+    eng, sink = make()
+    t = feed(eng, make_hand(), 5, 0.0)
+    t = feed(eng, make_hand("right", ratio=0.5), 20, t)
+    assert sink.buttons() == []
+
+
+def test_pinch_must_be_stable_before_it_counts():
+    # a 2-frame pass through the pinch zone (thumb sweeping past) must not click
+    eng, sink = make()
+    t = feed(eng, make_hand(), 5, 0.0)
+    t = feed(eng, make_hand("right", ratio=0.25), 2, t)
+    t = feed(eng, make_hand(), 5, t)
+    assert sink.buttons() == []
+
+
+def test_half_closed_left_pinch_is_not_a_right_click():
+    eng, sink = make()
+    hand = make_hand()
+    hand[4] = (0.46, 0.47)    # thumb: ratio ~0.46 to index tip, ~0.49 to middle tip
+    feed(eng, hand, 15, 0.0)
+    assert sink.buttons() == []
+
+
+def test_logging_sink_prints_button_events_only():
+    from handmouse.sinks import LoggingSink
+    lines = []
+    inner = FakeSink()
+    s = LoggingSink(inner, log=lines.append)
+    s.move(0.1, 0.2)
+    s.button("left", True)
+    s.button("left", False)
+    assert len(lines) == 2 and "left DOWN" in lines[0] and "left UP" in lines[1]
+    assert inner.buttons() == [("left", True), ("left", False)]
+
+
+def test_shallow_right_pinch_clicks():
+    # measured: real right pinches often only reach 0.30-0.38 on the thumb-middle ratio
+    eng, sink = make()
+    t = feed(eng, make_hand(), 5, 0.0)
+    t = feed(eng, make_hand("right", ratio=0.35), 10, t)
+    t = feed(eng, make_hand(), 5, t)
+    assert sink.buttons() == [("right", True), ("right", False)]
+
+
+def test_relaxed_hand_is_never_a_right_click():
+    # a relaxed hand has the thumb-middle ratio larger than thumb-index (R ~ L + 0.35)
+    eng, sink = make()
+    hand = make_hand()
+    hand[4] = (0.44, 0.50)    # thumb resting near index side
+    feed(eng, hand, 30, 0.0)
+    assert sink.buttons() == []

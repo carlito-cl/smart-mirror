@@ -23,3 +23,5 @@ blaze_qairt/models/*.bin
 
 # UI sketch screenshots / build artifacts
 ui/sketches/_src/shots/
+# session logs
+logs/
