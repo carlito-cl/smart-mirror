@@ -13,9 +13,12 @@ class Config:
     tau_s: float = 0.06                      # smoothing time constant; smaller = snappier
     deadzone: float = 0.002                  # ignore moves smaller than this (fraction of screen)
     acquire_frames: int = 3                  # valid frames required before the hand takes control
-    pinch_down: float = 0.35
-    pinch_up: float = 0.55
-    confirm_s: float = 0.05
+    pinch_down: float = 0.40                 # left (thumb+index) pinch starts below this ratio
+    pinch_down_right: float = 0.38           # right (thumb+middle) pinch starts below this ratio (deep right pinches read 0.1-0.3, shallow ones 0.3-0.4; a relaxed hand is rarely below 0.36)
+    pinch_up: float = 0.70                   # a held pinch ends above this ratio
+    right_margin: float = 0.0                # right click needs thumb-index ratio at least this much larger than thumb-middle,
+                                             # so a half-closed left pinch is not mistaken for a right pinch
+    confirm_s: float = 0.08
     lost_grace_s: float = 0.15
 
 
@@ -96,9 +99,15 @@ class GestureEngine:
             if d > c.pinch_up:
                 self.release_all()
             return
+        left_ok = dl < c.pinch_down
+        right_ok = dr < c.pinch_down_right and (dl - dr) >= c.right_margin
         cand = None
-        if min(dl, dr) < c.pinch_down:
+        if left_ok and right_ok:
             cand = "left" if dl <= dr else "right"
+        elif left_ok:
+            cand = "left"
+        elif right_ok:
+            cand = "right"
         if cand != self._cand:
             self._cand, self._cand_since = cand, t
         elif cand is not None and t - self._cand_since >= c.confirm_s:

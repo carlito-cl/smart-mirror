@@ -86,8 +86,9 @@ ap.add_argument('-f', '--fps'        , default=False, action='store_true', help=
 ap.add_argument('--mouse'            , default=False, action='store_true', help="Drive the Wayland pointer from the hand (palm moves, thumb+index = left click, thumb+middle = right click)")
 ap.add_argument('--no-mirror-mouse'  , default=False, action='store_true', help="Do not mirror x for pointer motion. Default is mirrored (selfie style)")
 ap.add_argument('--rect'             , type=float, nargs=4, default=[0.2,0.15,0.8,0.75], metavar=('X0','Y0','X1','Y1'), help="Camera sub-rectangle (fractions of the frame) mapped to the whole screen")
-ap.add_argument('--pinch-down'       , type=float, default=0.35, help="Pinch starts below this thumb-to-fingertip / palm-size ratio")
-ap.add_argument('--pinch-up'         , type=float, default=0.55, help="Pinch ends above this ratio")
+ap.add_argument('--pinch-down'       , type=float, default=0.40, help="Left pinch (thumb+index) starts below this thumb-to-fingertip / palm-size ratio")
+ap.add_argument('--pinch-down-right' , type=float, default=0.38, help="Right pinch (thumb+middle) starts below this ratio")
+ap.add_argument('--pinch-up'         , type=float, default=0.70, help="A held pinch ends above this ratio")
 ap.add_argument('--tau'              , type=float, default=0.06, help="Pointer smoothing time constant in seconds")
 ap.add_argument('--trace'            , default=False, action='store_true', help="With --mouse: print palm position and pinch ratios twice a second (for tuning)")
 
@@ -332,10 +333,11 @@ signal.signal(signal.SIGTERM, _stop)
 if args.mouse:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     from handmouse.gestures import Config, GestureEngine
-    from handmouse.sinks import WaylandSink
-    mouse_sink = WaylandSink()   # raises here, before the loop, if the compositor lacks the protocol
+    from handmouse.sinks import WaylandSink, LoggingSink
+    mouse_sink = LoggingSink(WaylandSink())   # raises here, before the loop, if the compositor lacks the protocol
     engine = GestureEngine(Config(mirror=not args.no_mirror_mouse, rect=tuple(args.rect),
-                                  pinch_down=args.pinch_down, pinch_up=args.pinch_up,
+                                  pinch_down=args.pinch_down, pinch_down_right=args.pinch_down_right,
+                                  pinch_up=args.pinch_up,
                                   tau_s=args.tau), mouse_sink)
     atexit.register(_mouse_cleanup)
     print("[INFO] mouse control ON (Wayland virtual pointer), rect=", args.rect,
@@ -716,6 +718,10 @@ while not stop_flag:
             print("Capturing ",filename," ...")
             cv2.imwrite(os.path.join(output_dir,filename),profile_performance_chart)
             
+
+    if engine is not None and (bStep or bPause):
+        # A paused loop cannot see the hand open, so never sit paused with a button held.
+        engine.release_all()
 
     if not bViewOutput:
         key = -1   # headless: no window, so no blocking keyboard wait; stop with Ctrl-C / SIGTERM

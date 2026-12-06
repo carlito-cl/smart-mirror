@@ -20,3 +20,6 @@ blaze_qairt/models/*.bin
 
 # Hailo model weights
 *.hef
+
+# session logs
+logs/

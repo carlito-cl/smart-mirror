@@ -74,3 +74,21 @@ class WaylandSink:
 
     def close(self):
         self.display.disconnect()
+
+
+class LoggingSink:
+    """Wraps another sink and prints every button press/release (not moves) with a timestamp."""
+
+    def __init__(self, inner, log=print):
+        self.inner, self.log = inner, log
+
+    def move(self, nx, ny):
+        self.inner.move(nx, ny)
+
+    def button(self, name, down):
+        import time
+        self.log("[CLICK] %s %s %.3f" % (name, "DOWN" if down else "UP", time.monotonic()))
+        self.inner.button(name, down)
+
+    def close(self):
+        self.inner.close()
